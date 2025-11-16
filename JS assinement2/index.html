@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie Photo Interactive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        figure {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        figure:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            border-color: #4CAF50;
+        }
+
+        figure:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+        }
+
+        img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        figcaption {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .active {
+            border-color: #FF9800;
+            transform: scale(1.05);
+        }
+
+        .focused {
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.5);
+        }
+    </style>
+</head>
+
+<body onload="initGallery()">
+    <h1>Ma Galerie Photo Interactive</h1>
+
+    <div class="gallery">
+        <figure id="photo1">
+            <img src="images/photo1.jpg" alt="Paysage montagneux avec lac et ciel bleu"
+                onmouseover="highlightImage('photo1')" onmouseleave="unhighlightImage('photo1')"
+                onfocus="handleFocus('photo1')" onblur="handleBlur('photo1')">
+            <figcaption>Paysage montagneux</figcaption>
+        </figure>
+
+        <figure id="photo2">
+            <img src="images/photo2.jpg" alt="Forêt verte avec rayons de soleil traversant les arbres"
+                onmouseover="highlightImage('photo2')" onmouseleave="unhighlightImage('photo2')"
+                onfocus="handleFocus('photo2')" onblur="handleBlur('photo2')">
+            <figcaption>Forêt enchantée</figcaption>
+        </figure>
+
+        <figure id="photo3">
+            <img src="images/photo3.jpg" alt="Plage tropicale avec sable blanc et eau turquoise"
+                onmouseover="highlightImage('photo3')" onmouseleave="unhighlightImage('photo3')"
+                onfocus="handleFocus('photo3')" onblur="handleBlur('photo3')">
+            <figcaption>Plage paradisiaque</figcaption>
+        </figure>
+
+        <figure id="photo4">
+            <img src="images/photo4.jpg" alt="Ville la nuit avec buildings illuminés"
+                onmouseover="highlightImage('photo4')" onmouseleave="unhighlightImage('photo4')"
+                onfocus="handleFocus('photo4')" onblur="handleBlur('photo4')">
+            <figcaption>Ville nocturne</figcaption>
+        </figure>
+
+        <figure id="photo5">
+            <img src="images/photo5.jpg" alt="Champ de fleurs sauvages au coucher du soleil"
+                onmouseover="highlightImage('photo5')" onmouseleave="unhighlightImage('photo5')"
+                onfocus="handleFocus('photo5')" onblur="handleBlur('photo5')">
+            <figcaption>Champ fleuri</figcaption>
+        </figure>
+
+        <figure id="photo6">
+            <img src="images/photo6.jpg" alt="Desert avec dunes de sable et ciel étoilé"
+                onmouseover="highlightImage('photo6')" onmouseleave="unhighlightImage('photo6')"
+                onfocus="handleFocus('photo6')" onblur="handleBlur('photo6')">
+            <figcaption>Desert étoilé</figcaption>
+        </figure>
+    </div>
+
+    <script src="js/gallery.js"></script>
+</body>
+
+</html>
